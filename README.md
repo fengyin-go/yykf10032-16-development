@@ -77,3 +77,28 @@ npm run dev
 - 每个模块在 `backend/app/services/<模块>.py` 中维护领域逻辑。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 外委清单与交回验收
+
+外委修理除了通用表格导出，还提供「授权厂商 → 下载委外清单 → 交回报告 → 验收/结算」的闭环，
+领域逻辑在 `backend/app/services/subcontract.py`，前端入口在「外委修理」列表的
+「外委清单与验收」按钮（`/external_repair/:entryId`）。
+
+| 接口 | 说明 |
+| --- | --- |
+| `POST /api/subcontract/authorize` | 设备主管按已确认故障授权厂商，生成委外清单 |
+| `GET /api/subcontract/lists/{清单号}/export?vendor=厂商` | 厂商下载清单；只含当前批准给该厂商的故障，越权返回 403 |
+| `POST /api/subcontract/lists/{清单号}/reassign` | 改派厂商；原清单与在途报告保留可查但不能验收 |
+| `POST /api/subcontract/reports` | 厂商交回报告；清单号与厂商身份不符一律拒绝 |
+| `GET /api/subcontract/reports/{报告号}` | 查原清单故障、授权情况和是否可办理验收 |
+| `POST /api/subcontract/reports/{报告号}/accept` | 按清单核对故障、厂商、可验收件后验收，重复项拒绝 |
+| `POST /api/subcontract/reports/{报告号}/settle` | 验收通过后结算付费，不能重复付费 |
+| `GET /api/subcontract/external-repairs/{id}` | 外委修理详情：参与交接的各厂商报告及验收资格 |
+
+关键约束：
+
+- 只有「已确认」故障能进入委外清单；下载时再次核对实时状态，待确认设备不会出现在任何厂商文件里。
+- 同一故障改派后，原厂商在途报告仍可查询原清单与授权情况，但已失去验收资格。
+- 同一故障的同一项可验收件按 `(故障 id, 可验收件)` 记入验收台账，第二份报告不能重复验收。
+- 进入委外清单流程的委外单，通用「验收修理」按钮不能绕过交回报告办理验收。
+

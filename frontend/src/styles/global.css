@@ -79,3 +79,19 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .flow-item:last-child { border-bottom: none; }
 .flow-direction { font-weight: 600; min-width: 180px; color: var(--brand); }
 .flow-desc { color: var(--muted); }
+/* 外委清单与验收 */
+.detail-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.detail-card h3 { margin: 0 0 10px; font-size: 15px; }
+.detail-grid { display: grid; grid-template-columns: 110px 1fr 110px 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+.detail-grid dt { color: var(--muted); }
+.detail-grid dd { margin: 0; }
+.hint { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.info-text { color: #067647; font-size: 13px; }
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.form-item { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.form-item input, .form-item select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 180px; }
+.tag-ok { color: #067647; font-weight: 600; }
+.tag-block { color: #b42318; font-weight: 600; }
+.reason-list { margin: 4px 0 0; padding-left: 16px; color: #b42318; font-size: 12px; }
+.accepted-note { margin: 4px 0 0; color: #067647; font-size: 12px; }
+.link:disabled { color: var(--muted); cursor: not-allowed; }

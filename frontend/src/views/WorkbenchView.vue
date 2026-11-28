@@ -60,6 +60,15 @@
             >
               {{ action }}
             </button>
+            <button
+              v-if="meta.key === 'external_repair'"
+              class="link"
+              type="button"
+              :data-testid="`detail-${row.id}`"
+              @click="openDetail(row)"
+            >
+              外委清单与验收
+            </button>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -111,6 +120,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -140,6 +150,7 @@ const MODULE_NAME_MAP: Record<string, string> = Object.fromEntries(
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
+const router = useRouter()
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
@@ -184,6 +195,10 @@ async function exportRows() {
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '导出失败'
   }
+}
+
+function openDetail(row: EntryRow) {
+  void router.push(`/external_repair/${row.id}`)
 }
 
 function openCreate() {
